@@ -1,0 +1,16 @@
+# OS clutter
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+desktop.ini
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Arduino / Editor temporary files
+*.tmp
+*.bak
+*.swp
+*~
+.vscode/
