@@ -1,6 +1,11 @@
 # Solar Microgrid & Load Controller
 
+![Wokwi](https://img.shields.io/badge/simulator-Wokwi-6b5ce7) ![KiCad](https://img.shields.io/badge/KiCad-9.0%20(WIP)-314cb0) ![EAGLE](https://img.shields.io/badge/EAGLE-9.7%20(legacy)-e05d44) ![Status](https://img.shields.io/badge/status-Wokwi%20simulated%20%7C%20PCB%20WIP%20(no%20Gerbers)-yellow)
+
 An **Arduino Uno R3** solar microgrid controller simulated in **Wokwi** with priority-based load shedding, thermal derating and battery cold-weather protection, storm mode override, a standard **I2C 16×2 LCD (`0x27`)**, a **DS18B20** 1-Wire digital temperature sensor, lux-calibrated LDR irradiance sensing, and non-blocking piezo alarm signaling.
+
+> [!NOTE]
+> **Status: Wokwi simulation & firmware verified; KiCad 9 PCB layout & Gerber/drill export pending.** Early KiCad 9 project files (`SOLAR_MICRO.kicad_*`) exist in [`hardware/`](hardware/) as work-in-progress (unrouted, no `Edge.Cuts` outline yet), and `hardware/gerber/` has not been generated yet.
 
 ![Wokwi Circuit Overview](images/wokwi-circuit-overview.png)
 
@@ -30,8 +35,11 @@ solar-microgrid-controller/
 │   └── wokwi-project.txt
 ├── hardware/
 │   ├── bom.csv
-│   ├── solar_microgrid.brd
-│   └── solar_microgrid_schematic.pdf
+│   ├── SOLAR_MICRO.kicad_pro          # KiCad 9 project (WIP)
+│   ├── SOLAR_MICRO.kicad_sch          # KiCad 9 schematic (WIP, 3 ERC errors)
+│   ├── SOLAR_MICRO.kicad_pcb          # KiCad 9 board (WIP, unrouted, no Edge.Cuts)
+│   ├── solar_microgrid.brd            # Legacy EAGLE 9.7 board layout
+│   └── solar_microgrid_schematic.pdf  # Legacy EAGLE schematic export
 └── images/
     ├── wokwi-circuit-overview.png
     └── states/
@@ -94,11 +102,12 @@ Generated from [`hardware/bom.csv`](hardware/bom.csv) and [`simulation/diagram.j
 | `r1, r2, r3, r4` | 4 | 220 Ω Resistor | Current-limiting resistors for LEDs |
 | `bz1` | 1 | Piezo Buzzer | `D8` audible status/fault alarm |
 
-**Legacy Hardware Design Exports:**
-- Schematic PDF: [`hardware/solar_microgrid_schematic.pdf`](hardware/solar_microgrid_schematic.pdf)
-- EAGLE Board Layout: [`hardware/solar_microgrid.brd`](hardware/solar_microgrid.brd)
+**Hardware & Legacy Design Files:**
+- KiCad 9 Project (WIP, unrouted — Gerbers not yet exported): [`hardware/SOLAR_MICRO.kicad_pro`](hardware/SOLAR_MICRO.kicad_pro), [`hardware/SOLAR_MICRO.kicad_sch`](hardware/SOLAR_MICRO.kicad_sch), [`hardware/SOLAR_MICRO.kicad_pcb`](hardware/SOLAR_MICRO.kicad_pcb)
+- Legacy Schematic PDF: [`hardware/solar_microgrid_schematic.pdf`](hardware/solar_microgrid_schematic.pdf)
+- Legacy EAGLE Board Layout: [`hardware/solar_microgrid.brd`](hardware/solar_microgrid.brd)
 
-> **Note:** The `.brd` and schematic PDF in `hardware/` are preserved from the original EAGLE export (earlier pinout with TMP36 / MCP23008); `simulation/` and `hardware/bom.csv` reflect the current Wokwi build.
+> **Note:** The `.brd` and schematic PDF in `hardware/` are preserved from the original EAGLE export (earlier pinout with TMP36 / MCP23008), while `SOLAR_MICRO.kicad_*` is an early KiCad 9 migration still missing full routing, board outline, DRC pass, and `hardware/gerber/` fabrication outputs; `simulation/` and `hardware/bom.csv` reflect the current Wokwi build.
 
 ---
 
@@ -196,3 +205,14 @@ Generated from [`hardware/bom.csv`](hardware/bom.csv) and [`simulation/diagram.j
 | `S` / `s` | Enable **Storm Mode** (caps solar to `30%`, limits battery to 2 load tiers, exits Auto Demo) |
 | `N` / `n` | Return to **Normal Mode** (clears Storm Mode and Auto Demo) |
 | `A` / `a` | Toggle **Auto Demo** (cycles through 6 scenarios every `8 s`: *Morning*, *Sunny peak*, *Evening*, *Night cold*, *Hot day*, *Crit heat*) |
+
+---
+
+## Project Status & Checklist
+
+- [x] Wokwi circuit & non-blocking Arduino firmware verified (`DS18B20` + `0x27` I2C LCD + LDR lux model)
+- [x] 11 thermal/irradiance simulation state screenshots captured (`images/states/`)
+- [x] Wokwi BOM (`hardware/bom.csv`) and legacy EAGLE layout/schematic archived in `hardware/`
+- [ ] Complete KiCad 9 schematic (fix 3 ERC errors) and route 2-layer PCB with `Edge.Cuts` board outline
+- [ ] Pass KiCad DRC (0 errors, 0 unconnected items)
+- [ ] Export Gerber & Excellon drill files into `hardware/gerber/` for fabrication

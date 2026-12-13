@@ -1,3 +1,14 @@
+# KiCad temporary & backup files
+*.kicad_pcb-bak
+*.kicad_sch-bak
+*-backups/
+*.kicad_prl
+*.lck
+*.bak
+*.bck
+_autosave-*
+fp-info-cache
+
 # OS clutter
 Thumbs.db
 ehthumbs.db
